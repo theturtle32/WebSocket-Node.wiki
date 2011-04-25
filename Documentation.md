@@ -269,6 +269,8 @@ This message is emitted when there has been a socket error.  If this occurs, a `
 
 WebSocketFrame
 ==============
+`require('./path/to/WebSocketFrame')`
+
 This object represents the low level individual frame and is used to drive how the bytes are serialized onto the wire.
 
 Constructor
@@ -330,6 +332,7 @@ The binary payload data.  **NOTE**: Even text frames are sent with a Buffer prov
 
 WebSocketClient
 ===============
+`require('./path/to/WebSocketClient')`
 
 This object allows you to make client connections to a WebSocket server.
 
