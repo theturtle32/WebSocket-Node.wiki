@@ -9,9 +9,27 @@ Constructor
 -----------
 
 ```javascript
-new WebSocketServer(serverOptions);
+new WebSocketServer([serverOptions]);
 ```
-*serverOptions* is required.
+
+Methods
+-------
+
+###mount(serverOptions)
+
+`mount` will attach the WebSocketServer instance to a Node http.Server instance. `serverOptions` is required.  If you passed `serverOptions` to the constructor, this function will automatically be invoked.
+
+###unmount()
+
+`unmount` will detach the WebSocketServer instance from the Node http.Server instance.  All existing connections are left alone and will not be affected, but no new WebSocket connections will be accepted.
+
+###closeAllConnections()
+
+Will gracefully close all open WebSocket connections.
+
+###shutDown()
+
+Gracefully closes all open WebSocket connections and unmounts the server from the Node http.Server instance.
 
 Server Options
 --------------
@@ -45,3 +63,26 @@ If this is true, websocket connections will be accepted regardless of the path a
 **closeTimeout** - uint - *Default: 5000*  
 The number of milliseconds to wait after sending a close frame for an acknowledgement to come back before giving up and just closing the socket.
 
+
+WebSocketServer Events
+------
+There are three events emitted by a WebSocketServer instance that allow you to handle incoming requests, establish connections, and detect when a connection has been closed.
+
+###request
+`function(webSocketRequest)`
+
+If `autoAcceptConnctions` is set to `false`, a `request` event will be emitted by the server whenever a new WebSocket request is made.  You should inspect the requested protocols and the user's origin to verify the connection, and then accept or reject it by calling webSocketRequest.accept('chosen-protocol', 'accepted-origin') or webSocketRequest.reject()
+
+###connection
+`function(webSocketConnection)`
+
+If `autoAcceptConnections` is set to `true`, a `connection` event will be emitted by the server when a new WebSocket request is made.  The server automatically accepts all connections, so the `connection` event will pass the established WebSocketConnection object.  *This should only be used in extremely simplistic test servers etc. for security reasons, as it will accept connections from any source domain.*
+
+###close
+`function(webSocketConnection)`
+
+Whenever a connection is closed for any reason, the WebSocketServer instance will emit a `close` event, passing a reference to the WebSocketConnection instance that was closed.
+
+
+WebSocketRequest
+================
