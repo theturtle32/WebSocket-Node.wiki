@@ -141,7 +141,7 @@ Methods
 ###accept(acceptedProtocol, allowedOrigin)
 *Returns: WebSocketConnection instance*
 
-After inspecting the WebSocketRequest's properties, call this function on the request object to accept the connection.  If you don't have a particular subprotocol you wish to speak, you may pass `null` for the `acceptedProtocol` parameter.  For browser clients (which provided you with their origin) you must pass that user's origin as the `allowedOrigin` parameter to confirm that you wish to accept connections from the given origin.
+After inspecting the WebSocketRequest's properties, call this function on the request object to accept the connection.  If you don't have a particular subprotocol you wish to speak, you may pass `null` for the `acceptedProtocol` parameter.  For browser clients (in which the `origin` property would be non-null) you must pass that user's origin as the `allowedOrigin` parameter to confirm that you wish to accept connections from the given origin.  The return value contains the established `WebSocketConnection` instance that can be used to communicate with the connected client.
 
 ###reject([httpStatus], [reason])
 
@@ -153,7 +153,7 @@ Events
 ###requestAccepted
 `function(webSocketConnection)`
 
-Emitted by the WebSocketRequest object when the `accept` method has been called and the connection has been established.  `webSocketConnection` is the established WebSocketConnection instance that can be used to communicate with the connected client.
+Emitted by the WebSocketRequest object when the `accept` method has been called and the connection has been established.  `webSocketConnection` is the established `WebSocketConnection` instance that can be used to communicate with the connected client.
 
 ###requestRejected
 `function()`
