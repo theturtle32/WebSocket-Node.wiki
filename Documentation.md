@@ -90,7 +90,7 @@ This object represents a client requesting to connect to the server, and allows 
 
 Constructor
 -----------
-This object is created internally by WebSocketServer.
+This object is created internally by `WebSocketServer`.
 
 Properties
 ----------
@@ -100,7 +100,7 @@ A string containing the path that was requested by the client.
 
 ###remoteAddress
 
-The remote client's IP Address as a string.  If an X-Forwarded-For header is present, the value will be taken from that header to facilitate WebSocket servers behind a reverse-proxy.
+The remote client's IP Address as a string.  If an `X-Forwarded-For` header is present, the value will be taken from that header to facilitate WebSocket servers that live behind a reverse-proxy.
 
 ###websocketVersion
 
@@ -159,3 +159,75 @@ Emitted by the WebSocketRequest object when the `accept` method has been called 
 `function()`
 
 Emitted by the WebSocketRequest object when the `reject` method has been called and the connection has been terminated.
+
+
+WebSocketConnection
+===================
+
+This object provides the interface through which you can communicate with connected peers.  It is used in both WebSocketServer and WebSocketClient situations.
+
+Constructor
+-----------
+This object is created internally by `WebSocketRequest`.
+
+Properties
+----------
+
+###socket
+
+The underlying net.Socket instance for the connection.
+
+###protocol
+
+The subprotocol that was chosen to be spoken on this connection.
+
+###extensions
+
+An array of extensions that were negotiated for this connection.  Currently unused, will always be an empty array.
+
+###remoteAddress
+
+The IP address of the remote peer as a string.  In the case of a server, the `X-Forwarded-For` header will be respected and preferred for the purposes of populating this field.  If you need to get to the actual remote IP address, `webSocketConnection.socket.remoteAddress` will provide it.
+
+###connected
+
+A boolean value indicating whether or not the connection is still connected.  *Read-only*
+
+Methods
+-------
+###close
+
+Will gracefully close the connection.  A close frame will be sent to the remote peer indicating that we wish to close the connection, and we will then wait for up to `config.closeTimeout` milliseconds for an acknowledgment from the remote peer before terminating the underlying socket connection.  The `closeTimeout` is passed as part of the `serverOptions` or `clientOptions` hashes to either the `WebSocketServer` or `WebSocketClient` constructors.
+
+###drop([closeReason], [reasonText])
+
+Will send a close frame to the remote peer with the provided `closeReason` and `reasonText` and will immediately close the socket without waiting for a response.  This should generally be used only in error conditions.  The default `closeReason` is 1002 (Protocol Error).  Close reasons defined by the web socket protocol:
+
+    WebSocketConnection.CLOSE_REASON_NORMAL = 1000;
+    WebSocketConnection.CLOSE_REASON_GOING_AWAY = 1001;
+    WebSocketConnection.CLOSE_REASON_PROTOCOL_ERROR = 1002;
+    WebSocketConnection.CLOSE_REASON_UNPROCESSABLE_INPUT = 1003;
+    WebSocketConnection.CLOSE_REASON_MESSAGE_TOO_LARGE = 1004;
+
+###sendUTF(string)
+
+Immediately sends the specified string as a UTF-8 WebSocket message to the remote peer.  If `config.fragmentOutgoingMessages` is `true` the message may be sent as multiple fragments if it exceeds `config.fragmentationThreshold` bytes.
+
+###sendBytes(buffer)
+
+Immediately sends the specified Node `Buffer` object as a Binary WebSocket message to the remote peer.  If `config.fragmentOutgoingMessages` is `true` the message may be sent as multiple fragments if it exceeds `config.fragmentationThreshold` bytes.
+
+###ping
+
+Sends a ping frame to the remote peer.
+
+###pong(buffer)
+
+Sends a pong frame to the remote peer.  Pong frames must be sent in response to a received ping frame, and must mirror the payload data of the ping frame exactly.  The `WebSocketConnection` handles this internally for you, so there should be no need to use this method.
+
+###sendFrame(webSocketFrame)
+
+Serializes a `WebSocketFrame` object into binary data and immediately sends it to the remote peer.  This is an advanced function, requiring you to manually compose your own `WebSocketFrame`.  You should probably use `sendUTF` or `sendBytes` instead.
+
+Events
+------
