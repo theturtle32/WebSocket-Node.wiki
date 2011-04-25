@@ -201,14 +201,15 @@ Will gracefully close the connection.  A close frame will be sent to the remote 
 
 ###drop([closeReason], [reasonText])
 
-Will send a close frame to the remote peer with the provided `closeReason` and `reasonText` and will immediately close the socket without waiting for a response.  This should generally be used only in error conditions.  The default `closeReason` is 1002 (Protocol Error).  Close reasons defined by the web socket protocol:
+Will send a close frame to the remote peer with the provided `closeReason` and `reasonText` and will immediately close the socket without waiting for a response.  This should generally be used only in error conditions.  The default `closeReason` is 1002 (Protocol Error).  Close reasons defined by the WebSocket protocol draft include:
 
-    WebSocketConnection.CLOSE_REASON_NORMAL = 1000;
-    WebSocketConnection.CLOSE_REASON_GOING_AWAY = 1001;
-    WebSocketConnection.CLOSE_REASON_PROTOCOL_ERROR = 1002;
-    WebSocketConnection.CLOSE_REASON_UNPROCESSABLE_INPUT = 1003;
-    WebSocketConnection.CLOSE_REASON_MESSAGE_TOO_LARGE = 1004;
-
+```javascript
+WebSocketConnection.CLOSE_REASON_NORMAL = 1000;
+WebSocketConnection.CLOSE_REASON_GOING_AWAY = 1001;
+WebSocketConnection.CLOSE_REASON_PROTOCOL_ERROR = 1002;
+WebSocketConnection.CLOSE_REASON_UNPROCESSABLE_INPUT = 1003;
+WebSocketConnection.CLOSE_REASON_MESSAGE_TOO_LARGE = 1004;
+```
 ###sendUTF(string)
 
 Immediately sends the specified string as a UTF-8 WebSocket message to the remote peer.  If `config.fragmentOutgoingMessages` is `true` the message may be sent as multiple fragments if it exceeds `config.fragmentationThreshold` bytes.
@@ -231,3 +232,36 @@ Serializes a `WebSocketFrame` object into binary data and immediately sends it t
 
 Events
 ------
+###message
+`function(message)`
+
+Emitted whenever a complete single-frame message is received, or if `config.assembleFragments` is `true` (the default), it will also be emitted with a complete message assembled from multiple fragmented frames.  This is the primary event to listen for to receive messages from the remote peer.  The `message` object looks like the following:
+
+```javascript
+// For Text Frames:
+{
+    type: 'utf8',
+    utf8Data: "A string containing the received message."
+}
+
+// For Binary Frames:
+{
+    type: 'binary',
+    binaryData: binaryDataBuffer // a Buffer object containing the binary message payload
+}
+```
+
+###frame
+`function(webSocketFrame)`
+
+This message is emitted only if `config.assembleFragments` is `false` (default is `true`).  This allows you to handle individual fragments as they are received without waiting on `WebSocketConnection` to buffer them into a single `message` event for you.  This may be desirable if you are working with streaming data, as it is possible to send fragments continually without ever stopping.  `webSocketFrame` is an instance of `WebSocketFrame` which has properties that represent all the individual fields in WebSocket's binary framing protocol.
+
+###close
+`function()`
+
+This message is emitted when the connection has been fully closed and the socket is no longer connected.
+
+###error
+`function(error)`
+
+This message is emitted when there has been a socket error.  If this occurs, a `close` event will also be emitted.
