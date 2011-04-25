@@ -385,6 +385,6 @@ Emitted upon successfully negotiating the WebSocket handshake with the remote se
 Emitted when there is an error connecting to the remote host.
 
 ###connectFailed
-`function(errorDescription)
+`function(errorDescription)`
 
 Emitted when the handshake response sent by the server is invalid.
