@@ -4,9 +4,40 @@ WebSocketServer
 ===============
 
 `require('./path/to/WebSocketServer')`
+
 **Constructor**
 ```javascript
 new WebSocketServer(options);
 ```
 
-***Server Options***
+**Server Options**
+*httpServer* - (http.Server instance)
+The http server instance to attach to.  **Required**.
+
+*maxReceivedFrameSize* - uint
+The maximum allowed received frame size.  Defaults to 64 KiB.  Single frame messages will also be limited to this maximum.
+
+*maxMessageSize* - uint
+The maximum allowed aggregate message size (for fragmented messages).  Default is 1 MiB.
+            
+*fragmentOutgoingMessages* - Boolean
+Whether or not to fragment outgoing messages.  If true, messages will be automatically fragmented into chunks of up to `fragmentationThreshold` bytes.
+            
+*fragmentationThreshold* - uint
+The maximum size of a frame before it is automatically fragmented.  Default is 16KiB
+
+*keepalive* - boolean
+If true, the server will automatically send a ping to all clients every `keepaliveInterval` milliseconds.  Default is `true`.
+
+*keepaliveInterval* - uint
+The interval to send keepalive pings to connected clients.  Default is 20000ms (20 seconds.)
+
+*assembleFragments* - boolean
+If true, fragmented messages will be automatically assembled and the full message will be emitted via a `message` event. If false, each frame will be emitted via a `frame` event and the application will be responsible for aggregating multiple fragmented frames.  Single-frame messages will emit a `message` event in addition to the `frame` event. Most users will want to leave this set to `true`.  Default is `true`.
+
+*autoAcceptConnections* - boolean
+If this is true, websocket connections will be accepted regardless of the path and protocol specified by the client. The protocol accepted will be the first that was requested by the client.  Clients from any origin will be accepted. This should only be used in the simplest of cases.  You should probably leave this set to 'false' and inspect the request object to make sure it's acceptable before accepting it.  Default is `false`.
+
+*closeTimeout* - uint            
+The number of milliseconds to wait after sending a close frame for an acknowledgement to come back before giving up and just closing the socket.  Default is 5000ms (5 seconds.)
+
