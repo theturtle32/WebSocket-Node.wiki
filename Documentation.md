@@ -5,12 +5,16 @@ WebSocketServer
 
 `require('./path/to/WebSocketServer')`
 
-**Constructor**
-```javascript
-new WebSocketServer(options);
-```
+Constructor
+-----------
 
-**Server Options**
+```javascript
+new WebSocketServer(serverOptions);
+```
+*serverOptions* is required.
+
+Server Options
+--------------
 *httpServer* - (http.Server instance)
 The http server instance to attach to.  **Required**.
 
