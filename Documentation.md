@@ -9,15 +9,15 @@ Constructor
 -----------
 
 ```javascript
-new WebSocketServer([serverOptions]);
+new WebSocketServer([serverConfig]);
 ```
 
 Methods
 -------
 
-###mount(serverOptions)
+###mount(serverConfig)
 
-`mount` will attach the WebSocketServer instance to a Node http.Server instance. `serverOptions` is required.  If you passed `serverOptions` to the constructor, this function will automatically be invoked.
+`mount` will attach the WebSocketServer instance to a Node http.Server instance. `serverConfig` is required.  If you passed `serverConfig` to the constructor, this function will automatically be invoked.
 
 ###unmount()
 
@@ -31,8 +31,8 @@ Will gracefully close all open WebSocket connections.
 
 Gracefully closes all open WebSocket connections and unmounts the server from the Node http.Server instance.
 
-Server Options
---------------
+Server Config Options
+---------------------
 **httpServer** - (http.Server instance)  
 The http server instance to attach to.  **Required**.
 
@@ -55,7 +55,7 @@ If true, the server will automatically send a ping to all clients every `keepali
 The interval in milliseconds to send keepalive pings to connected clients.
 
 **assembleFragments** - boolean - *Default: true*  
-If true, fragmented messages will be automatically assembled and the full message will be emitted via a `message` event. If false, each frame will be emitted via a `frame` event and the application will be responsible for aggregating multiple fragmented frames.  Single-frame messages will emit a `message` event in addition to the `frame` event. Most users will want to leave this set to `true`.
+If true, fragmented messages will be automatically assembled and the full message will be emitted via a `message` event. If false, each frame will be emitted on the WebSocketConnection object via a `frame` event and the application will be responsible for aggregating multiple fragmented frames.  Single-frame messages will emit a `message` event in addition to the `frame` event. Most users will want to leave this set to `true`.
 
 **autoAcceptConnections** - boolean - *Default: false*  
 If this is true, websocket connections will be accepted regardless of the path and protocol specified by the client. The protocol accepted will be the first that was requested by the client.  Clients from any origin will be accepted. This should only be used in the simplest of cases.  You should probably leave this set to 'false' and inspect the request object to make sure it's acceptable before accepting it.
@@ -326,3 +326,62 @@ Identifies the length of the payload data on a received frame.  When sending a f
 *Buffer object*
 
 The binary payload data.  **NOTE**: Even text frames are sent with a Buffer providing the binary payload data.  When sending a UTF-8 Text Frame, you must serialize your string into a Buffer object before constructing your frame, and when receiving a UTF-8 Text Frame, you must deserialize the string from the provided Buffer object.  Do not read UTF-8 data from fragmented Text Frames, as it may have fragmented the data in the middle of a UTF-8 encoded character.  You should buffer all fragments of a text message before attempting to decode the UTF-8 data.
+
+
+WebSocketClient
+===============
+
+This object allows you to make client connections to a WebSocket server.
+
+Constructor
+-----------
+```javascript
+new WebSocketClient([clientConfig]);
+```
+
+Client Config Options
+---------------------
+**maxReceivedFrameSize** - uint - *Default: 1MiB*  
+The maximum allowed received frame size in bytes.  Single frame messages will also be limited to this maximum.
+
+**maxMessageSize** - uint - *Default: 8MiB*  
+The maximum allowed aggregate message size (for fragmented messages) in bytes.
+            
+**fragmentOutgoingMessages** - Boolean - *Default: true*  
+Whether or not to fragment outgoing messages.  If true, messages will be automatically fragmented into chunks of up to `fragmentationThreshold` bytes.
+            
+**fragmentationThreshold** - uint - *Default: 16KiB*  
+The maximum size of a frame in bytes before it is automatically fragmented.
+
+**assembleFragments** - boolean - *Default: true*  
+If true, fragmented messages will be automatically assembled and the full message will be emitted via a `message` event. If false, each frame will be emitted on the WebSocketConnection object via a `frame` event and the application will be responsible for aggregating multiple fragmented frames.  Single-frame messages will emit a `message` event in addition to the `frame` event. Most users will want to leave this set to `true`.
+
+**closeTimeout** - uint - *Default: 5000*  
+The number of milliseconds to wait after sending a close frame for an acknowledgement to come back before giving up and just closing the socket.
+
+
+Methods
+-------
+###connect(requestUrl, requestedProtocols, origin)
+
+Will establish a connection to the given `requestUrl`.  `requestedProtocols` indicates a list of multiple subprotocols supported by the client.  The remote server will select the best subprotocol that it supports and send that back when establishing the connection.  `origin` is an optional field that can be used in user-agent scenarios to identify the page containing any scripting content that caused the connection to be requested.  (This seems unlikely in node.. probably should leave it null most of the time.)  `requestUrl` should be a standard websocket url, such as:
+
+`ws://www.mygreatapp.com:1234/websocketapp/`
+
+
+Events
+------
+###connect
+`function(webSocketConnection)`
+
+Emitted upon successfully negotiating the WebSocket handshake with the remote server.  `webSocketConnection` is an instance of `WebSocketConnection` that can be used to send and receive messages with the remote server.
+
+###error
+`function(error)`
+
+Emitted when there is an error connecting to the remote host.
+
+###connectFailed
+`function(errorDescription)
+
+Emitted when the handshake response sent by the server is invalid.
