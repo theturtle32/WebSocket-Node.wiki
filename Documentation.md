@@ -39,7 +39,7 @@ The http server instance to attach to.  **Required**.
 **maxReceivedFrameSize** - uint - *Default: 64KiB*  
 The maximum allowed received frame size in bytes.  Single frame messages will also be limited to this maximum.
 
-**maxMessageSize** - uint - *Default: 1MiB*  
+**maxReceivedMessageSize** - uint - *Default: 1MiB*  
 The maximum allowed aggregate message size (for fragmented messages) in bytes.
             
 **fragmentOutgoingMessages** - Boolean - *Default: true*  
@@ -347,7 +347,7 @@ Client Config Options
 **maxReceivedFrameSize** - uint - *Default: 1MiB*  
 The maximum allowed received frame size in bytes.  Single frame messages will also be limited to this maximum.
 
-**maxMessageSize** - uint - *Default: 8MiB*  
+**maxReceivedMessageSize** - uint - *Default: 8MiB*  
 The maximum allowed aggregate message size (for fragmented messages) in bytes.
             
 **fragmentOutgoingMessages** - Boolean - *Default: true*  
