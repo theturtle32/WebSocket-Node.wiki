@@ -3,7 +3,7 @@ WebSocket-Node includes both client and server functionality, available through 
 WebSocketServer
 ===============
 
-`require('./path/to/WebSocketServer')`
+`require('websocket').server`
 
 Constructor
 -----------
@@ -269,7 +269,7 @@ This message is emitted when there has been a socket error.  If this occurs, a `
 
 WebSocketFrame
 ==============
-`require('./path/to/WebSocketFrame')`
+`require('websocket').frame`
 
 This object represents the low level individual frame and is used to drive how the bytes are serialized onto the wire.
 
@@ -332,7 +332,7 @@ The binary payload data.  **NOTE**: Even text frames are sent with a Buffer prov
 
 WebSocketClient
 ===============
-`require('./path/to/WebSocketClient')`
+`require('websocket').client`
 
 This object allows you to make client connections to a WebSocket server.
 
