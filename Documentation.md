@@ -17,7 +17,7 @@ Methods
 
 ###mount(serverConfig)
 
-`mount` will attach the WebSocketServer instance to a Node http.Server instance. `serverConfig` is required.  If you passed `serverConfig` to the constructor, this function will automatically be invoked.
+`mount` will attach the WebSocketServer instance to a Node http.Server instance. `serverConfig` is required, and is an object with configuration values.  For those values, see **Server Config Options** below.  If you passed `serverConfig` to the constructor, this function will automatically be invoked.
 
 ###unmount()
 
