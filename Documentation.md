@@ -92,6 +92,12 @@ Constructor
 -----------
 This object is created internally by `WebSocketServer`.
 
+However if you need to integrate WebSocket support without mounting an instance of `WebSocketServer` to your http server directly, you can handle the `upgrade` event yourself and pass the appropriate parameters to the `WebSocketRequest` constructor.  **NOTE:** You *must* pass a complete set of config options to the constructor.  See the section *'Server Config Options'* above.  The only option that isn't required in this context is `httpServer`.
+
+```javascript
+new WebSocketRequest(socket, httpRequest, config);
+```
+
 Properties
 ----------
 ###resource
