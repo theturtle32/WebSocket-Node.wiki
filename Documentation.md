@@ -98,6 +98,8 @@ However if you need to integrate WebSocket support without mounting an instance 
 new WebSocketRequest(socket, httpRequest, config);
 ```
 
+The constructor will `throw` any errors it encounters with the handshake, so it must always be wrapped in a `try`/`catch` block.
+
 Properties
 ----------
 ###resource
