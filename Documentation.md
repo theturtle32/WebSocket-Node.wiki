@@ -102,6 +102,17 @@ The constructor will immediately parse and validate the handshake from the clien
 
 Properties
 ----------
+###host
+
+A string containing the contents of the `Host` header passed by the client.  This will include the port number if a non-standard port is used.
+
+Examples:
+```
+www.example.com
+www.example.com:8080
+127.0.0.1:3000
+```
+
 ###resource
 
 A string containing the path that was requested by the client.
