@@ -102,6 +102,11 @@ The constructor will immediately parse and validate the handshake from the clien
 
 Properties
 ----------
+###httpRequest
+
+A reference to the original Node HTTP request object.  This may be useful in combination with some other Node-based web server, such as Express, for accessing cookies or session data.
+
+
 ###host
 
 A string containing the contents of the `Host` header passed by the client.  This will include the port number if a non-standard port is used.
