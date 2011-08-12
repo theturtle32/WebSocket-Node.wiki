@@ -403,12 +403,7 @@ Events
 
 Emitted upon successfully negotiating the WebSocket handshake with the remote server.  `webSocketConnection` is an instance of `WebSocketConnection` that can be used to send and receive messages with the remote server.
 
-###error
-`function(error)`
-
-Emitted when there is an error connecting to the remote host.
-
 ###connectFailed
 `function(errorDescription)`
 
-Emitted when the handshake response sent by the server is invalid.
+Emitted when there is an error connecting to the remote host or the handshake response sent by the server is invalid.
