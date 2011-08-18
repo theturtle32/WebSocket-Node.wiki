@@ -63,7 +63,7 @@ If this is true, websocket connections will be accepted regardless of the path a
 **closeTimeout** - uint - *Default: 5000*  
 The number of milliseconds to wait after sending a close frame for an acknowledgement to come back before giving up and just closing the socket.
 
-**disableNagleAlgorithm** - boolean - *Default: true*
+**disableNagleAlgorithm** - boolean - *Default: true*  
 The Nagle Algorithm makes more efficient use of network resources by introducing a small delay before sending small packets so that multiple messages can be batched together before going onto the wire.  This however comes at the cost of latency, so the default is to disable it.  If you don't need low latency and are streaming lots of small messages, you can change this to 'false'
 
 Events
