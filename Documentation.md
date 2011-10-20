@@ -254,7 +254,7 @@ Sends a ping frame to the remote peer.
 
 ###pong(buffer)
 
-Sends a pong frame to the remote peer.  Pong frames must be sent in response to a received ping frame, and must mirror the payload data of the ping frame exactly.  The `WebSocketConnection` handles this internally for you, so there should be no need to use this method.
+Sends a pong frame to the remote peer.  Pong frames may be sent unsolicited and such pong frames will trigger no action on the receiving peer.  Pong frames sent in response to a ping frame must mirror the payload data of the ping frame exactly.  The `WebSocketConnection` object handles this internally for you, so there should be no need to use this method to respond to pings.
 
 ###sendFrame(webSocketFrame)
 
