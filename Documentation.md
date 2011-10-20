@@ -130,7 +130,7 @@ The remote client's IP Address as a string.  If an `X-Forwarded-For` header is p
 
 ###websocketVersion
 
-A string containing the version of the WebSocket protocol requested by the client.
+A number indicating the version of the WebSocket protocol requested by the client.
 
 ###origin
 
@@ -214,6 +214,10 @@ An array of extensions that were negotiated for this connection.  Currently unus
 ###remoteAddress
 
 The IP address of the remote peer as a string.  In the case of a server, the `X-Forwarded-For` header will be respected and preferred for the purposes of populating this field.  If you need to get to the actual remote IP address, `webSocketConnection.socket.remoteAddress` will provide it.
+
+###websocketVersion
+
+A number indicating the version of the WebSocket protocol being spoken on this connection.
 
 ###connected
 
