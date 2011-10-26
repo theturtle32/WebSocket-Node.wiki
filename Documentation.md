@@ -287,9 +287,9 @@ Emitted whenever a complete single-frame message is received, or if `config.asse
 This message is emitted only if `config.assembleFragments` is `false` (default is `true`).  This allows you to handle individual fragments as they are received without waiting on `WebSocketConnection` to buffer them into a single `message` event for you.  This may be desirable if you are working with streaming data, as it is possible to send fragments continually without ever stopping.  `webSocketFrame` is an instance of `WebSocketFrame` which has properties that represent all the individual fields in WebSocket's binary framing protocol.
 
 ###close
-`function()`
+`function(closeReason, reasonText)`
 
-This message is emitted when the connection has been fully closed and the socket is no longer connected.
+This message is emitted when the connection has been fully closed and the socket is no longer connected.  `closeReason` is the numeric reason code for the connection closure.  `reasonText` is a textual explanation for the connection closure, if available.
 
 ###error
 `function(error)`
