@@ -49,10 +49,16 @@ Whether or not to fragment outgoing messages.  If true, messages will be automat
 The maximum size of a frame in bytes before it is automatically fragmented.
 
 **keepalive** - boolean - *Default: true*  
-If true, the server will automatically send a ping to all clients every `keepaliveInterval` milliseconds.
+If true, the server will automatically send a ping to all clients every `keepaliveInterval` milliseconds.  Each client has an independent keepalive timer, which is reset when any data is received from that client.
 
 **keepaliveInterval** - uint - *Default: 20000*  
 The interval in milliseconds to send keepalive pings to connected clients.
+
+**dropConnectionOnKeepaliveTimeout** - boolean - *Default: true*  
+If true, the server will consider any connection that has not received any data within the amount of time specified by `keepaliveGracePeriod` after a keepalive ping has been sent. Ignored if `keepalive` is false.
+
+**keepaliveGracePeriod** - uint - *Default: 10000*  
+The amount of time to wait after sending a keepalive ping before closing the connection if the connected peer does not respond. Ignored if `keepalive` or `dropConnectionOnKeepaliveTimeout` are false.  The grace period timer is reset when any data is received from the client.
 
 **assembleFragments** - boolean - *Default: true*  
 If true, fragmented messages will be automatically assembled and the full message will be emitted via a `message` event. If false, each frame will be emitted on the WebSocketConnection object via a `frame` event and the application will be responsible for aggregating multiple fragmented frames.  Single-frame messages will emit a `message` event in addition to the `frame` event. Most users will want to leave this set to `true`.
