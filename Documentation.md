@@ -81,9 +81,9 @@ If `autoAcceptConnctions` is set to `false`, a `request` event will be emitted b
 If `autoAcceptConnections` is set to `true`, a `connection` event will be emitted by the server when a new WebSocket request is made.  The server automatically accepts all connections, so the `connection` event will pass the established WebSocketConnection object.  *This should only be used in extremely simplistic test servers etc. for security reasons, as it will accept connections from any source domain.*
 
 ###close
-`function(webSocketConnection)`
+`function(webSocketConnection, closeReason, description)`
 
-Whenever a connection is closed for any reason, the WebSocketServer instance will emit a `close` event, passing a reference to the WebSocketConnection instance that was closed.
+Whenever a connection is closed for any reason, the WebSocketServer instance will emit a `close` event, passing a reference to the WebSocketConnection instance that was closed.  `closeReason` is the numeric reason status code for the connection closure, and `description` is a textual description of the close reason, if available.
 
 
 WebSocketRequest
