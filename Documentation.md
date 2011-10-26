@@ -199,13 +199,13 @@ This object is created internally by `WebSocketRequest`.
 Properties
 ----------
 
-###closeReasonCode
-
-After the connection is closed, contains the numeric close reason status code, or `-1` if the connection is still open.
-
 ###closeDescription
 
 After the connection is closed, contains a textual description of the reason for the connection closure, or `null` if the connection is still open.
+
+###closeReasonCode
+
+After the connection is closed, contains the numeric close reason status code, or `-1` if the connection is still open.
 
 ###socket
 
