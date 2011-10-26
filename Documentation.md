@@ -199,6 +199,14 @@ This object is created internally by `WebSocketRequest`.
 Properties
 ----------
 
+###closeReasonCode
+
+After the connection is closed, contains the numeric close reason status code, or `-1` if the connection is still open.
+
+###closeDescription
+
+After the connection is closed, contains a textual description of the reason for the connection closure, or `null` if the connection is still open.
+
 ###socket
 
 The underlying net.Socket instance for the connection.
@@ -229,16 +237,22 @@ Methods
 
 Will gracefully close the connection.  A close frame will be sent to the remote peer indicating that we wish to close the connection, and we will then wait for up to `config.closeTimeout` milliseconds for an acknowledgment from the remote peer before terminating the underlying socket connection.  The `closeTimeout` is passed as part of the `serverOptions` or `clientOptions` hashes to either the `WebSocketServer` or `WebSocketClient` constructors.
 
-###drop([closeReason], [reasonText])
+###drop([reasonCode], [description])
 
-Will send a close frame to the remote peer with the provided `closeReason` and `reasonText` and will immediately close the socket without waiting for a response.  This should generally be used only in error conditions.  The default `closeReason` is 1002 (Protocol Error).  Close reasons defined by the WebSocket protocol draft include:
+Will send a close frame to the remote peer with the provided `reasonCode` and `description` and will immediately close the socket without waiting for a response.  This should generally be used only in error conditions.  The default `reasonCode` is 1002 (Protocol Error).  Close reasons defined by the WebSocket protocol draft include:
 
 ```javascript
 WebSocketConnection.CLOSE_REASON_NORMAL = 1000;
 WebSocketConnection.CLOSE_REASON_GOING_AWAY = 1001;
 WebSocketConnection.CLOSE_REASON_PROTOCOL_ERROR = 1002;
 WebSocketConnection.CLOSE_REASON_UNPROCESSABLE_INPUT = 1003;
-WebSocketConnection.CLOSE_REASON_MESSAGE_TOO_LARGE = 1004;
+WebSocketConnection.CLOSE_REASON_RESERVED = 1004; // Reserved value.  Undefined meaning.
+WebSocketConnection.CLOSE_REASON_NOT_PROVIDED = 1005; // Not to be used on the wire
+WebSocketConnection.CLOSE_REASON_ABNORMAL = 1006; // Not to be used on the wire
+WebSocketConnection.CLOSE_REASON_INVALID_DATA = 1007;
+WebSocketConnection.CLOSE_REASON_POLICY_VIOLATION = 1008;
+WebSocketConnection.CLOSE_REASON_MESSAGE_TOO_BIG = 1009;
+WebSocketConnection.CLOSE_REASON_EXTENSION_REQUIRED = 1010;
 ```
 ###sendUTF(string)
 
