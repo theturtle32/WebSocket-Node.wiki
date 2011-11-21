@@ -1,9 +1,9 @@
-WebSocket-Node includes both client and server functionality, available through WebSocketClient and WebSocketServer respectively.  Once a connection is established, the API for sending and receiving messages is identical whether you&amp;#39;re acting as a client or server.
+WebSocket-Node includes both client and server functionality, available through WebSocketClient and WebSocketServer respectively.  Once a connection is established, the API for sending and receiving messages is identical whether you're acting as a client or server.
 
 WebSocketServer
 ===============
 
-`var WebSocketServer = require(&amp;#39;websocket&amp;#39;).server`
+`var WebSocketServer = require('websocket').server`
 
 Constructor
 -----------
@@ -64,13 +64,13 @@ The amount of time to wait after sending a keepalive ping before closing the con
 If true, fragmented messages will be automatically assembled and the full message will be emitted via a `message` event. If false, each frame will be emitted on the WebSocketConnection object via a `frame` event and the application will be responsible for aggregating multiple fragmented frames.  Single-frame messages will emit a `message` event in addition to the `frame` event. Most users will want to leave this set to `true`.
 
 **autoAcceptConnections** - boolean - *Default: false*  
-If this is true, websocket connections will be accepted regardless of the path and protocol specified by the client. The protocol accepted will be the first that was requested by the client.  Clients from any origin will be accepted. This should only be used in the simplest of cases.  You should probably leave this set to &amp;#39;false&amp;#39; and inspect the request object to make sure it&amp;#39;s acceptable before accepting it.
+If this is true, websocket connections will be accepted regardless of the path and protocol specified by the client. The protocol accepted will be the first that was requested by the client.  Clients from any origin will be accepted. This should only be used in the simplest of cases.  You should probably leave this set to `false`; and inspect the request object to make sure it's acceptable before accepting it.
 
 **closeTimeout** - uint - *Default: 5000*  
 The number of milliseconds to wait after sending a close frame for an acknowledgement to come back before giving up and just closing the socket.
 
 **disableNagleAlgorithm** - boolean - *Default: true*  
-The Nagle Algorithm makes more efficient use of network resources by introducing a small delay before sending small packets so that multiple messages can be batched together before going onto the wire.  This however comes at the cost of latency, so the default is to disable it.  If you don&amp;#39;t need low latency and are streaming lots of small messages, you can change this to &amp;#39;false&amp;#39;
+The Nagle Algorithm makes more efficient use of network resources by introducing a small delay before sending small packets so that multiple messages can be batched together before going onto the wire.  This however comes at the cost of latency, so the default is to disable it.  If you don't need low latency and are streaming lots of small messages, you can change this to 'false';
 
 Events
 ------
@@ -79,7 +79,7 @@ There are three events emitted by a WebSocketServer instance that allow you to h
 ###request
 `function(webSocketRequest)`
 
-If `autoAcceptConnctions` is set to `false`, a `request` event will be emitted by the server whenever a new WebSocket request is made.  You should inspect the requested protocols and the user&amp;#39;s origin to verify the connection, and then accept or reject it by calling webSocketRequest.accept(&amp;#39;chosen-protocol&amp;#39;, &amp;#39;accepted-origin&amp;#39;) or webSocketRequest.reject()
+If `autoAcceptConnctions` is set to `false`, a `request` event will be emitted by the server whenever a new WebSocket request is made.  You should inspect the requested protocols and the user's origin to verify the connection, and then accept or reject it by calling webSocketRequest.accept('chosen-protocol', 'accepted-origin') or webSocketRequest.reject()
 
 ###connection
 `function(webSocketConnection)`
@@ -100,7 +100,7 @@ Constructor
 -----------
 This object is created internally by `WebSocketServer`.
 
-However if you need to integrate WebSocket support without mounting an instance of `WebSocketServer` to your http server directly, you can handle the `upgrade` event yourself and pass the appropriate parameters to the `WebSocketRequest` constructor.  **NOTE:** You *must* pass a complete set of config options to the constructor.  See the section *&amp;#39;Server Config Options&amp;#39;* above.  The only option that isn&amp;#39;t required in this context is `httpServer`.
+However if you need to integrate WebSocket support without mounting an instance of `WebSocketServer` to your http server directly, you can handle the `upgrade` event yourself and pass the appropriate parameters to the `WebSocketRequest` constructor.  **NOTE:** You *must* pass a complete set of config options to the constructor.  See the section *'Server Config Options'* above.  The only option that isn't required in this context is `httpServer`.
 
 ```javascript
 new WebSocketRequest(socket, httpRequest, config);
@@ -136,7 +136,7 @@ A Node URL object containing the parsed `resource`, including the query string p
 
 ###remoteAddress
 
-The remote client&amp;#39;s IP Address as a string.  If an `X-Forwarded-For` header is present, the value will be taken from that header to facilitate WebSocket servers that live behind a reverse-proxy.
+The remote client's IP Address as a string.  If an `X-Forwarded-For` header is present, the value will be taken from that header to facilitate WebSocket servers that live behind a reverse-proxy.
 
 ###websocketVersion
 
@@ -144,7 +144,7 @@ A number indicating the version of the WebSocket protocol requested by the clien
 
 ###origin
 
-If the client is a web browser, `origin` will be a string containing the URL of the page containing the script that opened the connection.  If the client is **not** a web browser, `origin` may be `null` or &amp;quot;*&amp;quot;.
+If the client is a web browser, `origin` will be a string containing the URL of the page containing the script that opened the connection.  If the client is **not** a web browser, `origin` may be `null` or "*".
 
 ###requestedExtensions
 
@@ -153,14 +153,14 @@ An array containing a list of extensions requested by the client.  This is not c
 ```javascript
 [
     {
-        name: &amp;quot;simple-extension&amp;quot;
+        name: "simple-extension";
     },
     {
-        name: &amp;quot;my-great-compression-extension&amp;quot;,
+        name: "my-great-compression-extension",
         params: [
             {
-                name: &amp;quot;compressionLevel&amp;quot;,
-                value: &amp;quot;10&amp;quot;
+                name: "compressionLevel",
+                value: "10";
             }
         ]
     }
@@ -177,11 +177,11 @@ Methods
 ###accept(acceptedProtocol, allowedOrigin)
 *Returns: WebSocketConnection instance*
 
-After inspecting the WebSocketRequest&amp;#39;s properties, call this function on the request object to accept the connection.  If you don&amp;#39;t have a particular subprotocol you wish to speak, you may pass `null` for the `acceptedProtocol` parameter.  For browser clients (in which the `origin` property would be non-null) you must pass that user&amp;#39;s origin as the `allowedOrigin` parameter to confirm that you wish to accept connections from the given origin.  The return value contains the established `WebSocketConnection` instance that can be used to communicate with the connected client.
+After inspecting the WebSocketRequest's properties, call this function on the request object to accept the connection.  If you don't have a particular subprotocol you wish to speak, you may pass `null` for the `acceptedProtocol` parameter.  For browser clients (in which the `origin` property would be non-null) you must pass that user's origin as the `allowedOrigin` parameter to confirm that you wish to accept connections from the given origin.  The return value contains the established `WebSocketConnection` instance that can be used to communicate with the connected client.
 
 ###reject([httpStatus], [reason])
 
-If you decide to reject the connection, you must call `reject`.  You may optionally pass in an HTTP Status code (such as 404) and a textual description that will be sent to the client in the form of an &amp;quot;X-WebSocket-Reject-Reason&amp;quot; header.  The connection will then be closed.
+If you decide to reject the connection, you must call `reject`.  You may optionally pass in an HTTP Status code (such as 404) and a textual description that will be sent to the client in the form of an "X-WebSocket-Reject-Reason" header.  The connection will then be closed.
 
 Events
 ------
@@ -298,13 +298,13 @@ Emitted whenever a complete single-frame message is received, or if `config.asse
 ```javascript
 // For Text Frames:
 {
-    type: &amp;#39;utf8&amp;#39;,
-    utf8Data: &amp;quot;A string containing the received message.&amp;quot;
+    type: "utf8",
+    utf8Data: "A string containing the received message."
 }
 
 // For Binary Frames:
 {
-    type: &amp;#39;binary&amp;#39;,
+    type: "binary",
     binaryData: binaryDataBuffer // a Buffer object containing the binary message payload
 }
 ```
@@ -312,7 +312,7 @@ Emitted whenever a complete single-frame message is received, or if `config.asse
 ###frame
 `function(webSocketFrame)`
 
-This message is emitted only if `config.assembleFragments` is `false` (default is `true`).  This allows you to handle individual fragments as they are received without waiting on `WebSocketConnection` to buffer them into a single `message` event for you.  This may be desirable if you are working with streaming data, as it is possible to send fragments continually without ever stopping.  `webSocketFrame` is an instance of `WebSocketFrame` which has properties that represent all the individual fields in WebSocket&amp;#39;s binary framing protocol.
+This message is emitted only if `config.assembleFragments` is `false` (default is `true`).  This allows you to handle individual fragments as they are received without waiting on `WebSocketConnection` to buffer them into a single `message` event for you.  This may be desirable if you are working with streaming data, as it is possible to send fragments continually without ever stopping.  `webSocketFrame` is an instance of `WebSocketFrame` which has properties that represent all the individual fields in WebSocket's binary framing protocol.
 
 ###close
 `function(reasonCode, description)`
@@ -327,7 +327,7 @@ This message is emitted when there has been a socket error.  If this occurs, a `
 
 WebSocketFrame
 ==============
-`ver WebSocketFrame = require(&amp;#39;websocket&amp;#39;).frame`
+`ver WebSocketFrame = require('websocket').frame`
 
 This object represents the low level individual frame and is used to drive how the bytes are serialized onto the wire.
 
@@ -390,7 +390,7 @@ The binary payload data.  **NOTE**: Even text frames are sent with a Buffer prov
 
 WebSocketClient
 ===============
-`var WebSocketClient = require(&amp;#39;websocket&amp;#39;).client`
+`var WebSocketClient = require('websocket').client`
 
 This object allows you to make client connections to a WebSocket server.
 
