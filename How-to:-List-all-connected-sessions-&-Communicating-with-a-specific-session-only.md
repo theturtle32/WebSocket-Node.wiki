@@ -37,8 +37,8 @@ wsServer.on('request', function(request) {
     var connection = request.accept(null, request.origin);
     
     // Store a reference to the connection using an incrementing ID
-    connection.connectionID = connectionIDCounter ++;
-    connections[connection.connectionID] = connection;
+    connection.id = connectionIDCounter ++;
+    connections[connection.id] = connection;
     
     // Now you can access the connection with connections[id] and find out
     // the id for a connection with connection.id
