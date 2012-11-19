@@ -81,10 +81,10 @@ There are three events emitted by a WebSocketServer instance that allow you to h
 
 If `autoAcceptConnctions` is set to `false`, a `request` event will be emitted by the server whenever a new WebSocket request is made.  You should inspect the requested protocols and the user's origin to verify the connection, and then accept or reject it by calling webSocketRequest.accept('chosen-protocol', 'accepted-origin') or webSocketRequest.reject()
 
-###connection
+###connect
 `function(webSocketConnection)`
 
-If `autoAcceptConnections` is set to `true`, a `connection` event will be emitted by the server when a new WebSocket request is made.  The server automatically accepts all connections, so the `connection` event will pass the established WebSocketConnection object.  *This should only be used in extremely simplistic test servers etc. for security reasons, as it will accept connections from any source domain.*
+If `autoAcceptConnections` is set to `true`, a `connect` event will be emitted by the server when a new WebSocket request is made.  The server automatically accepts all connections, so the `connect` event will pass the established WebSocketConnection object.  *This should only be used in extremely simplistic test servers etc. for security reasons, as it will accept connections from any source domain.*
 
 ###close
 `function(webSocketConnection, closeReason, description)`
