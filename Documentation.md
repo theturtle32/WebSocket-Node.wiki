@@ -140,6 +140,10 @@ The remote client's IP Address as a string.  If an `X-Forwarded-For` header is p
 
 ###websocketVersion
 
+**Deprecated, renamed to webSocketVersion**
+
+###webSocketVersion
+
 A number indicating the version of the WebSocket protocol requested by the client.
 
 ###origin
@@ -234,6 +238,10 @@ An array of extensions that were negotiated for this connection.  Currently unus
 The IP address of the remote peer as a string.  In the case of a server, the `X-Forwarded-For` header will be respected and preferred for the purposes of populating this field.  If you need to get to the actual remote IP address, `webSocketConnection.socket.remoteAddress` will provide it.
 
 ###websocketVersion
+
+**Deprecated, renamed to webSocketVersion.**
+
+###webSocketVersion
 
 A number indicating the version of the WebSocket protocol being spoken on this connection.
 
@@ -403,6 +411,9 @@ new WebSocketClient([clientConfig]);
 Client Config Options
 ---------------------
 **websocketVersion** - uint - *Default: 13*  
+**Deprecated, renamed to webSocketVersion.**
+
+**webSocketVersion** - uint - *Default: 13*
 Which version of the WebSocket protocol to use when making the connection.  Currently supported values are 8 and 13.
 This option will be removed once the protocol is finalized by the IETF It is only available to ease the transition through the intermediate draft protocol versions. The only thing this affects the name of the Origin header.
 
