@@ -378,12 +378,13 @@ Whether or not this frame is (or should be) masked.  For outgoing frames, when c
 
 Identifies which kind of frame this is.  List of Opcodes:
 
-    0x00 - Continuation
-    0x01 - Text Frame
-    0x02 - Binary Frame
-    0x08 - Close Frame
-    0x09 - Ping Frame
-    0x0A - Pong Frame
+    Hex  - Dec - Description
+    0x00 -   0 - Continuation
+    0x01 -   1 - Text Frame
+    0x02 -   2 - Binary Frame
+    0x08 -   8 - Close Frame
+    0x09 -   9 - Ping Frame
+    0x0A -  10 - Pong Frame
 
 ###length
 *Read-only, uint*
