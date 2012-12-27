@@ -173,7 +173,7 @@ An array containing a list of extensions requested by the client.  This is not c
 
 ###requestedProtocols
 
-An array containing a list of strings that indicate the subprotocols the client would like to speak.  The server should select the best one that it can support from the list and pass it to the accept() function when accepting the connection.
+An array containing a list of strings that indicate the subprotocols the client would like to speak.  The server should select the best one that it can support from the list and pass it to the accept() function when accepting the connection.  Note that all the strings in the `requestedProtocols` array will have been converted to lower case, so that acceptance of a subprotocol can be case-insensitive.
 
 Methods
 -------
@@ -181,7 +181,7 @@ Methods
 ###accept(acceptedProtocol, allowedOrigin)
 *Returns: WebSocketConnection instance*
 
-After inspecting the WebSocketRequest's properties, call this function on the request object to accept the connection.  If you don't have a particular subprotocol you wish to speak, you may pass `null` for the `acceptedProtocol` parameter.  For browser clients (in which the `origin` property would be non-null) you must pass that user's origin as the `allowedOrigin` parameter to confirm that you wish to accept connections from the given origin.  The return value contains the established `WebSocketConnection` instance that can be used to communicate with the connected client.
+After inspecting the WebSocketRequest's properties, call this function on the request object to accept the connection.  If you don't have a particular subprotocol you wish to speak, you may pass `null` for the `acceptedProtocol` parameter.  Note that the `acceptedProtocol` parameter is *case-insensitive*, and you must either pass a value that was originally requested by the client or `null`.  For browser clients (in which the `origin` property would be non-null) you must pass that user's origin as the `allowedOrigin` parameter to confirm that you wish to accept connections from the given origin.  The return value contains the established `WebSocketConnection` instance that can be used to communicate with the connected client.
 
 ###reject([httpStatus], [reason])
 
@@ -227,7 +227,7 @@ The underlying net.Socket instance for the connection.
 
 ###protocol
 
-The subprotocol that was chosen to be spoken on this connection.
+The subprotocol that was chosen to be spoken on this connection.  This field will have been converted to lower case.
 
 ###extensions
 
