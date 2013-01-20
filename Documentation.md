@@ -335,7 +335,7 @@ This event is emitted when there has been a socket error.  If this occurs, a `cl
 
 WebSocketFrame
 ==============
-`ver WebSocketFrame = require('websocket').frame`
+`var WebSocketFrame = require('websocket').frame`
 
 This object represents the low level individual frame and is used to drive how the bytes are serialized onto the wire.
 
