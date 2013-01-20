@@ -106,7 +106,7 @@ However if you need to integrate WebSocket support without mounting an instance 
 new WebSocketRequest(socket, httpRequest, config);
 ```
 
-The constructor will immediately parse and validate the handshake from the client and will `throw` an error if the handshake from the client is invalid or if an errors is encountered, so it must always be wrapped in a try/catch block.
+The constructor will immediately parse and validate the handshake from the client and will `throw` an error if the handshake from the client is invalid or if an error is encountered, so it must always be wrapped in a try/catch block.
 
 Properties
 ----------
@@ -320,17 +320,17 @@ Emitted whenever a complete single-frame message is received, or if `config.asse
 ###frame
 `function(webSocketFrame)`
 
-This message is emitted only if `config.assembleFragments` is `false` (default is `true`).  This allows you to handle individual fragments as they are received without waiting on `WebSocketConnection` to buffer them into a single `message` event for you.  This may be desirable if you are working with streaming data, as it is possible to send fragments continually without ever stopping.  `webSocketFrame` is an instance of `WebSocketFrame` which has properties that represent all the individual fields in WebSocket's binary framing protocol.
+This event is emitted only if `config.assembleFragments` is `false` (default is `true`).  This allows you to handle individual fragments as they are received without waiting on `WebSocketConnection` to buffer them into a single `message` event for you.  This may be desirable if you are working with streaming data, as it is possible to send fragments continually without ever stopping.  `webSocketFrame` is an instance of `WebSocketFrame` which has properties that represent all the individual fields in WebSocket's binary framing protocol.
 
 ###close
 `function(reasonCode, description)`
 
-This message is emitted when the connection has been fully closed and the socket is no longer connected.  `reasonCode` is the numeric reason code for the connection closure.  `description` is a textual explanation for the connection closure, if available.
+This event is emitted when the connection has been fully closed and the socket is no longer connected.  `reasonCode` is the numeric reason code for the connection closure.  `description` is a textual explanation for the connection closure, if available.
 
 ###error
 `function(error)`
 
-This message is emitted when there has been a socket error.  If this occurs, a `close` event will also be emitted.
+This event is emitted when there has been a socket error.  If this occurs, a `close` event will also be emitted.
 
 
 WebSocketFrame
