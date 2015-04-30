@@ -1,1 +1,1 @@
-Documentation has been moved into the source tree.  [Click here to view the current documentation.](../../tree/master/docs/index.md)
+Documentation has been moved into the source tree.  [Click here to view the current documentation.](../tree/master/docs/index.md)
